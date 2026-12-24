@@ -447,3 +447,87 @@ body:not(.age-locked) .hero-copy > *:nth-child(5){animation-delay:.28s}
   .reveal{opacity:1!important;transform:none!important}
   .folder-grid .folder.pop-anim,.bump-anim{animation:none!important}
 }
+
+
+/* Hero subhead enhancement (v12) */
+.hero-sub-rich{
+  max-width:490px!important;
+  padding:13px 16px!important;
+  border-left:3px solid #ff2e5c!important;
+  border-radius:0 10px 10px 0!important;
+  background:linear-gradient(90deg,rgba(255,23,72,.12),rgba(18,8,16,.45) 70%,transparent)!important;
+  color:#f0dce2!important;
+  font-size:15px!important;
+  line-height:1.68!important;
+  box-shadow:inset 0 0 18px rgba(255,23,72,.06);
+}
+.hero-sub-rich strong{
+  color:#ff6b8b!important;
+  font-weight:800!important;
+}
+.hero-sub-accent{
+  color:#ffd4de!important;
+  font-weight:700!important;
+  border-bottom:1px solid #ff426888;
+  padding-bottom:1px;
+}
+
+/* 130+ GB exclusive collection banner upgrade (v12) */
+.membership-feature{
+  border:1px solid #ff4268aa!important;
+  border-left:5px solid #ff1748!important;
+  background:
+    radial-gradient(circle at 88% 50%,rgba(255,23,72,.20),transparent 38%),
+    radial-gradient(ellipse at 6% 0%,#701334 0%,#260a17 44%,#0e060c 100%)!important;
+  box-shadow:0 10px 36px rgba(255,23,72,.18),inset 0 1px 0 rgba(255,156,175,.25)!important;
+}
+.membership-feature h2{
+  text-shadow:0 2px 18px rgba(255,23,72,.28);
+}
+.membership-feature h2 .membership-price{
+  display:inline-block!important;
+  margin-top:8px!important;
+  padding:4px 12px!important;
+  border:1px solid #ff6b8b88!important;
+  border-radius:6px!important;
+  background:rgba(255,23,72,.16)!important;
+  color:#ffd4de!important;
+  font-size:clamp(18px,2.1vw,24px)!important;
+  letter-spacing:1.2px!important;
+}
+.membership-stats{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(88px,max-content));
+  gap:10px;
+  margin-top:18px;
+}
+.m-stat{
+  padding:10px 14px;
+  border:1px solid #75223e;
+  border-radius:9px;
+  background:rgba(16,6,12,.72);
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.m-stat b{
+  font:700 18px/1.1 Oswald,sans-serif;
+  color:#ffffff;
+  letter-spacing:.4px;
+}
+.m-stat span{
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1.4px;
+  color:#ff8ea6;
+}
+@media(max-width:650px){
+  .membership-stats{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+  }
+  .hero-sub-rich{
+    font-size:13.5px!important;
+    padding:11px 13px!important;
+  }
+}

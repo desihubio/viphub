@@ -279,7 +279,7 @@ try {
 // In-page image/video lightbox
 const gallerySets = {
   previews: [
-    ...Array.from({ length: 5 }, (_, i) => ({
+    ...Array.from({ length: 4 }, (_, i) => ({
       src: `screenshot${i + 1}.png`,
       label: `PREVIEW ${String(i + 1).padStart(2, '0')}`,
       type: 'image'
