@@ -208,7 +208,7 @@ function makeOrderSummary() {
   const n = selected.size;
   const p = amount(n);
   return [
-    '🛍️ NEW VIP FOLDER ORDER — STUDY MATERIAL',
+    '🛍️ NEW FOLDER ORDER — STUDY MATERIAL',
     '',
     `📌 Order ID: ${orderId}`,
     '',
@@ -218,7 +218,7 @@ function makeOrderSummary() {
     `📦 Total Folders: ${n}`,
     `💰 Total Amount: ₹${p}`,
     '',
-    'VIP member payment completed. Please verify and share the Google Drive links.'
+    'Payment completed. Please verify my order and share the Google Drive links.'
   ].join('\n');
 }
 
@@ -232,14 +232,14 @@ $('sendOrderToTelegram').addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(summary);
     $('telegramHandoffMessage').innerHTML =
-      'Your order details have been copied. Open our Telegram bot, tap <b>Start</b>, then paste and send the copied summary for verification and Google Drive links.';
+      'Your order details have been copied. Open the bot, tap <b>Start</b>, and paste the summary so it reaches us directly for verification and Google Drive links.';
     $('orderClipboardFallback').hidden = true;
     $('copyOrderSummary').hidden = true;
   } catch (error) {
     $('orderClipboardFallback').hidden = false;
     $('copyOrderSummary').hidden = false;
     $('telegramHandoffMessage').innerHTML =
-      'Automatic copy was blocked. Copy the summary below, open our Telegram bot, tap <b>Start</b>, then paste and send it.';
+      'Automatic copy was blocked. Copy the summary below, open the bot, tap <b>Start</b>, and paste it so it reaches us directly.';
   }
   closeModal('paymentModal');
   openModal('finalModal');
