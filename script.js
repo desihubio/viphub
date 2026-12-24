@@ -2,8 +2,8 @@ const UPI_ID = 'santoshkumarkgg321@okhdfcbank';
 const selected = new Set();
 
 // Edit each folder's name and size independently below.
-const folders = Array.from({ length: 81 }, (_, idx) => ({
-  name: `GTA ${String(idx + 1).padStart(2, '0')}`,
+const folders = Array.from({ length: 105 }, (_, idx) => ({
+  name: `GTA ${String(idx + 1).padStart(idx + 1 >= 100 ? 3 : 2, '0')}`,
   size: '1.5GB'
 }));
 
@@ -127,7 +127,7 @@ function render() {
             ? '6–10 folders · ₹500'
             : n <= 20
               ? '11–20 folders · ₹700'
-              : '21–81 folders · ₹1,000';
+              : '21–105 folders · ₹1,000';
   $('reviewOrder').disabled = !(n >= 1 && p !== null);
 }
 
