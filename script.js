@@ -67,6 +67,17 @@ function amount(n) {
 function sorted() {
   return [...selected].sort((a, b) => a - b);
 }
+function parseSizeGB(sizeStr) {
+  const m = String(sizeStr || '').match(/([\d.]+)\s*(gb|mb)/i);
+  if (!m) return 0;
+  const val = parseFloat(m[1]);
+  return m[2].toLowerCase() === 'mb' ? val / 1024 : val;
+}
+function totalSizeLabel() {
+  const total = sorted().reduce((sum, i) => sum + parseSizeGB(folders[i - 1].size), 0);
+  return total === 0 ? '0 GB' : `~${Number.isInteger(total) ? total : total.toFixed(1)} GB`;
+}
+
 
 function render() {
   const q = ($('search')?.value || '').trim().toLowerCase();
@@ -117,7 +128,19 @@ function render() {
       : 'Selection updated';
   $('progressPercent').textContent = `${Math.min(100, Math.round((n / folders.length) * 100))}%`;
   $('progressBar').style.width = `${Math.min(100, Math.round((n / folders.length) * 100))}%`;
+  const sz = totalSizeLabel();
+  if ($('selectedSize')) $('selectedSize').textContent = sz;
   $('estimatedTotal').textContent = p === null ? '—' : `₹${p}`;
+  const mBar = $('mobileCartBar');
+  if (mBar) {
+    if (n > 0) {
+      mBar.hidden = false;
+      $('mobileCartCount').textContent = `${n} folder${n === 1 ? '' : 's'} selected`;
+      $('mobileCartMeta').textContent = `${sz} · ₹${p}`;
+    } else {
+      mBar.hidden = true;
+    }
+  }
   $('pricingNote').textContent =
     n === 0
       ? 'Select folders to see your total.'
@@ -168,7 +191,7 @@ function updateOrder() {
     item.textContent = `${folders[i - 1].name} · ${folders[i - 1].size}`;
     $('modalFolderList').appendChild(item);
   });
-  $('reviewCount').textContent = `${n} folders selected`;
+  $('reviewCount').textContent = `${n} folder${n === 1 ? '' : 's'} · ${totalSizeLabel()}`;
   $('reviewTotal').textContent = `₹${p}`;
   $('payAmount').textContent = p;
   $('payUpi').textContent = UPI_ID;
@@ -185,6 +208,7 @@ $('selectAll').addEventListener('click', () => {
   for (let i = 1; i <= folders.length; i++) selected.add(i);
   render();
 });
+if ($('mobileReviewBtn')) $('mobileReviewBtn').addEventListener('click', () => { updateOrder(); openModal('reviewModal'); });
 $('reviewOrder').addEventListener('click', () => {
   updateOrder();
   openModal('reviewModal');
@@ -217,7 +241,7 @@ function makeOrderSummary() {
     `📂 SELECTED FOLDERS (${n}):`,
     ...sorted().map((i, index) => `${index + 1}. ${folders[i - 1].name} — ${folders[i - 1].size}`),
     '',
-    `📦 Total Folders: ${n}`,
+    `📦 Total Folders: ${n} (${totalSizeLabel()})`,
     `💰 Total Amount: ₹${p}`,
     '',
     'Payment completed. Please verify my order and share the Google Drive links.'
@@ -401,6 +425,7 @@ lightbox.addEventListener('touchend', e => {
     if (e.target.closest('.folder, #selectAll, #clearSelection')) {
       bump(document.getElementById('cartCount'));
       bump(document.getElementById('selectedNum'));
+      bump(document.getElementById('selectedSize'));
       bump(document.getElementById('estimatedTotal'));
     }
   });

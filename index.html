@@ -6,7 +6,7 @@
 <title>Study Material | Exclusive Folder Checkout</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=omen-excl-13">
+<link rel="stylesheet" href="style.css?v=omen-excl-14">
 </head>
 <body>
 <!-- Mandatory age gate: visitors must confirm before viewing the collection -->
@@ -100,6 +100,7 @@
         <div><span>11—20 FOLDERS</span><b>₹700</b></div>
         <div><span>21—105 FOLDERS</span><b>₹1,000</b></div>
       </div>
+      <div class="size-line"><span>TOTAL SIZE</span><b id="selectedSize">0 GB</b></div>
       <div class="total-line"><span>ESTIMATED TOTAL</span><b id="estimatedTotal">—</b></div>
       <p class="pricing-note" id="pricingNote">Select folders to see your total.</p>
       <button class="checkout-btn" id="reviewOrder" type="button" disabled>REVIEW YOUR ORDER <span>↗</span></button>
@@ -192,6 +193,13 @@
   <small>Simply paste your copied order details into the Telegram chatbox and send.</small>
 </div></div>
 
+<div class="mobile-cart-bar" id="mobileCartBar" hidden aria-live="polite">
+  <div class="mobile-cart-info">
+    <strong id="mobileCartCount">0 folders</strong>
+    <span id="mobileCartMeta">0 GB · —</span>
+  </div>
+  <button type="button" class="mobile-cart-btn" id="mobileReviewBtn">REVIEW <b>↗</b></button>
+</div>
 <div class="lightbox" id="lightbox" aria-hidden="true">
   <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
   <button class="lightbox-arrow prev" id="lightboxPrev" aria-label="Previous image">‹</button>
@@ -219,5 +227,5 @@
   });
 })();
 </script>
-<script src="script.js?v=omen-excl-13"></script>
+<script src="script.js?v=omen-excl-14"></script>
 </body></html>
