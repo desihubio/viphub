@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090408">
+<title>Study Material | Exclusive VIP Folder Checkout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=omen-vip-1">
+</head>
+<body>
+<!-- Mandatory age gate: visitors must confirm before viewing the collection -->
+<div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle">
+  <div class="age-gate-card">
+    <div class="age-gate-mark">18<span>+</span></div>
+    <span class="eyebrow">VIP MEMBERS ONLY · AGE-RESTRICTED</span>
+    <h1 id="ageGateTitle">Adults <i>only.</i></h1>
+    <p><strong>This portal is strictly for 18+ VIP members.</strong> By continuing, you confirm that you are at least 18 years old and part of the exclusive membership.</p>
+    <p class="age-gate-warning">If you are under 18, please leave this page now.</p>
+    <button type="button" class="modal-primary" id="confirmAdult">I AM 18 OR OLDER — ENTER</button>
+    <button type="button" class="age-leave" id="leaveSite">I AM UNDER 18</button>
+  </div>
+</div>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<header class="header">
+  <a class="logo" href="#home"><span class="logo-symbol">S<span>M</span></span><span>STUDY<em>MATERIAL</em></span></a>
+  <nav id="nav">
+    <a class="current" href="#home">Home</a>
+    <a href="#catalog">Select Folders</a>
+    <a href="#previews">Previews</a>
+    <a href="#recent">Recent Sales</a>
+    <a href="#footer" id="supportNavLink">HELP</a>
+    <span class="age">VIP 18+</span>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <div class="kicker"><span></span> EXCLUSIVE VIP PORTAL <span></span></div>
+    <h1>VIP FOLDER<br>SELECTION &amp;<br><i>CHECKOUT.</i></h1>
+    <p class="hero-sub">Built for existing VIP membership members. Pick your folders, review your bundle, and complete checkout.</p>
+    <div class="hero-pills"><span>✦ VIP Members Only</span><span>✦ Direct Drive Delivery</span><span>✦ Fast Order Summary</span></div>
+    <a class="primary-link" href="#catalog">SELECT YOUR FOLDERS <b>↗</b></a>
+  </div>
+  <div class="hero-art hero-photo" aria-label="Study Material promotional artwork">
+    <img src="hero.png" alt="Study Material red neon collection artwork">
+    <span class="photo-glow"></span><span class="photo-caption">VIP <b>PORTAL</b></span>
+  </div>
+  <div class="hero-bottom"><span>01 / EXCLUSIVE MEMBERSHIP</span><span>SCROLL TO SELECT ↓</span></div>
+</section>
+
+<section class="membership-feature section-wrap" id="vipGroup">
+  <div class="membership-feature-copy">
+    <span class="membership-kicker">✦ ALREADY IN VIP GROUP? · FOLDER ADD-ON CHECKOUT</span>
+    <h2>EXCLUSIVE MEMBERSHIP PORTAL <span class="membership-price">FOLDERS FROM ₹100</span></h2>
+    <p>Already a member of the VIP group? Use the selector below to pick specific folders for direct Google Drive delivery, or open the bot to manage your membership.</p>
+    <span class="membership-validity">VIP GROUP VERIFIED · DIRECT DRIVE LINKS · PERSONAL ACCESS</span>
+  </div>
+  <a class="membership-join-button" href="https://t.me/lustylailabot" target="_blank" rel="noopener noreferrer">OPEN @LUSTYLAILABOT <b>↗</b></a>
+</section>
+
+<section class="catalog-section section-wrap" id="catalog">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">VIP FOLDER CHECKOUT</span>
+      <h2>Select your <i>folders.</i></h2>
+      <p class="catalog-choice-note">Choose any folders you want from the exclusive catalog.</p>
+      <p class="section-intro">Browse and select individual video folders. Each folder contains approximately 120–150 videos.</p>
+      <p class="catalog-trust-note gdrive-highlight">
+        <span class="gdrive-kicker">✦ DIRECT GOOGLE DRIVE DELIVERY</span>
+        <strong>Get a DIRECT Google Drive link to your selected folders after payment verification.</strong>
+        <small>Your order summary is prepared for quick verification and delivery to your VIP account.</small>
+      </p>
+    </div>
+    <div class="cart-status" id="cartStatus">YOUR CART <b id="cartCount">0</b></div>
+  </div>
+  <div class="catalog-layout">
+    <div class="catalog-main">
+      <div class="catalog-toolbar">
+        <div class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="Find a folder by number or name"></div>
+        <div class="bulk-actions"><button id="selectAll" type="button">SELECT ALL 81</button><button id="clearSelection" type="button">REMOVE ALL</button></div>
+      </div>
+      <div class="folder-grid" id="folderGrid"></div>
+      <div class="catalog-foot"><span id="selectionHint">Choose your folders to see the live total.</span><span>81 AVAILABLE</span></div>
+    </div>
+    <aside class="cart-panel">
+      <div class="panel-title"><span>YOUR SELECTION</span><span class="live-dot"></span></div>
+      <div class="cart-big"><b id="selectedNum">0</b><span>FOLDERS<br>SELECTED</span></div>
+      <div class="cart-progress"><span id="progressBar"></span></div>
+      <div class="progress-copy"><span id="remainingText">Choose at least 1 folder to continue</span><span id="progressPercent">0%</span></div>
+      <div class="price-list">
+        <div><span>01 FOLDER</span><b>₹100</b></div>
+        <div><span>02—05 FOLDERS</span><b>₹300</b></div>
+        <div><span>06—10 FOLDERS</span><b>₹500</b></div>
+        <div><span>11—20 FOLDERS</span><b>₹700</b></div>
+        <div><span>21—81 FOLDERS</span><b>₹1,000</b></div>
+      </div>
+      <div class="total-line"><span>ESTIMATED TOTAL</span><b id="estimatedTotal">—</b></div>
+      <p class="pricing-note" id="pricingNote">Select folders to see your total.</p>
+      <button class="checkout-btn" id="reviewOrder" type="button" disabled>REVIEW YOUR ORDER <span>↗</span></button>
+      <p class="private-note">♥ <b>KEEP IT PERSONAL</b><br><span class="private-icon">✦ VIP EXCLUSIVE · PERSONAL ACCESS ONLY</span><br><strong>KEEP IT PERSONAL</strong><br>Please don't share your purchased folders outside the VIP membership.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="preview-section section-wrap" id="previews">
+  <div class="section-heading"><div><span class="eyebrow">TAKE A CLOSER LOOK</span><h2>Inside the exclusive <i>collection</i></h2></div><span class="heading-note">5 SCREENSHOTS + 1 VIDEO</span></div>
+  <div class="preview-grid">
+    <a class="preview gallery-open" href="screenshot1.png" data-gallery="previews" data-index="0"><img src="screenshot1.png" alt="Collection preview 1"><span>PREVIEW 01</span></a>
+    <a class="preview gallery-open" href="screenshot2.png" data-gallery="previews" data-index="1"><img src="screenshot2.png" alt="Collection preview 2"><span>PREVIEW 02</span></a>
+    <a class="preview gallery-open" href="screenshot3.png" data-gallery="previews" data-index="2"><img src="screenshot3.png" alt="Collection preview 3"><span>PREVIEW 03</span></a>
+    <a class="preview gallery-open" href="screenshot4.png" data-gallery="previews" data-index="3"><img src="screenshot4.png" alt="Collection preview 4"><span>PREVIEW 04</span></a>
+    <a class="preview gallery-open" href="screenshot.mp4" data-gallery="previews" data-index="5"><video class="gallery-video-thumb" src="screenshot.mp4" muted playsinline autoplay loop preload="metadata"></video><span class="video-preview-badge">▶ VIDEO PREVIEW</span><span>WATCH VIDEO</span></a>
+  </div>
+</section>
+
+<section class="section-wrap help-information-section" id="helpInformation">
+<div class="bot-support-cta">
+  <div class="bot-cta-copy">
+    <span class="eyebrow">VIP MEMBER SUPPORT</span>
+    <h3>Need any <i>help or information?</i></h3>
+    <p>Need help with folder selection, payment verification, or Drive access? Message our VIP support bot directly.</p>
+  </div>
+  <a class="bot-cta-button" href="https://t.me/lustylailabot" target="_blank" rel="noopener noreferrer">CHAT DIRECTLY WITH US <b>↗</b></a>
+</div>
+</section>
+
+<section class="sales-section section-wrap" id="recent">
+  <div class="section-heading"><div><span class="eyebrow">THE LATEST UPDATES</span><h2>Recent <i>deliveries.</i></h2></div><span class="heading-note">MEMBER ORDER PROOFS</span></div>
+  <div class="sales-grid">
+    <a class="gallery-open" href="sale.png" data-gallery="sales" data-index="0"><img src="sale.png" alt="Recent sale 1"><span>SALE / 01</span></a>
+    <a class="gallery-open" href="sale2.png" data-gallery="sales" data-index="1"><img src="sale2.png" alt="Recent sale 2"><span>SALE / 02</span></a>
+    <a class="gallery-open" href="sale3.png" data-gallery="sales" data-index="2"><img src="sale3.png" alt="Recent sale 3"><span>SALE / 03</span></a>
+    <a class="gallery-open" href="sale4.png" data-gallery="sales" data-index="3"><img src="sale4.png" alt="Recent sale 4"><span>SALE / 04</span></a>
+    <a class="gallery-open sales-video-card" href="sale.mp4" data-gallery="sales" data-index="4"><video class="gallery-video-thumb" src="sale.mp4" muted playsinline autoplay loop preload="metadata"></video><span class="video-preview-badge">▶ VIDEO</span><span>SALE VIDEO</span></a>
+  </div>
+</section>
+</main>
+
+<footer id="footer"><a class="logo small-logo" href="#home"><span class="logo-symbol">S<span>M</span></span><span>STUDY<em>MATERIAL</em></span></a><p>VIP EXCLUSIVE <b>·</b> FOLDER CHECKOUT <b>·</b> KEEP IT PERSONAL</p><span>© STUDY MATERIAL</span></footer>
+
+<!-- Support popup -->
+<div class="modal" id="supportModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="supportModalTitle"><div class="modal-card support-modal-card">
+  <button class="modal-close" data-close="supportModal" aria-label="Close support popup">×</button>
+  <span class="eyebrow">QUICK STEP-BY-STEP GUIDE</span>
+  <h2 id="supportModalTitle">Follow the instructions to get your <i>selected folders.</i></h2>
+  <video class="support-help-video" id="supportHelpVideo" src="help.mp4" controls controlsList="nodownload noremoteplayback" autoplay muted playsinline preload="metadata"></video>
+  <a class="modal-primary support-modal-button" href="https://t.me/lustylailabot" target="_blank" rel="noopener noreferrer">NEED MORE HELP? CHAT WITH US DIRECTLY <span>↗</span></a>
+</div></div>
+
+<!-- Step 1: order review popup -->
+<div class="modal" id="reviewModal" aria-hidden="true"><div class="modal-card">
+  <button class="modal-close" data-close="reviewModal">×</button><span class="eyebrow">STEP 01 / ORDER REVIEW</span><h2>Your selected <i>folders.</i></h2>
+  <div class="modal-folder-list" id="modalFolderList"></div>
+  <div class="modal-total"><span id="reviewCount">0 folders</span><b id="reviewTotal">₹0</b></div>
+  <p class="modal-muted">Confirm your folder list before moving to UPI checkout.</p>
+  <button class="modal-primary" id="toDetails">CONTINUE <span>→</span></button>
+</div></div>
+
+<!-- Step 2: payment popup -->
+<div class="modal" id="paymentModal" aria-hidden="true"><div class="modal-card payment-modal-card">
+  <button class="modal-close" data-close="paymentModal">×</button><span class="eyebrow">STEP 02 / VIP CHECKOUT</span><h2>Make it <i>official.</i></h2>
+  <div class="pay-layout">
+    <div class="qr-wrap"><span>SCAN &amp; PAY</span><img src="upi.png" alt="UPI QR code"><b>₹<span id="payAmount">100</span></b></div>
+    <div class="pay-info">
+      <small>PAY TO</small><h3>Gyan Kumar Gupta</h3><p id="payUpi">santoshkumarkgg321@okhdfcbank</p>
+      <button id="copyUpi" type="button">COPY UPI ID</button>
+      <a class="upi-pay-btn" id="upiPay" href="#" role="button">PAY ₹<span id="upiPayAmount">100</span> WITH UPI APP <b>↗</b></a>
+      <div class="pay-warning">VIP personal access only. Please do not share folder links outside the group. ♥</div>
+    </div>
+  </div>
+  <div class="payment-delivery-note">
+    <span class="delivery-note-kicker">✦ DIRECT FOLDER DELIVERY</span>
+    <h3>Complete payment, then send your order</h3>
+    <p>After paying, click below to copy your folder order summary and submit it in our Telegram bot for verification and Google Drive links.</p>
+    <div class="payment-fallback-copy"><b>Need to submit manually?</b><span>Use the button below to copy your order summary and open the bot.</span></div>
+  </div>
+  <button class="modal-primary" id="sendOrderToTelegram" type="button">COPY ORDER &amp; CONTINUE <span>→</span></button>
+  <p class="modal-muted tiny payment-note-foot">Copies your selected folder IDs and total automatically.</p>
+</div></div>
+
+<!-- Handoff popup -->
+<div class="modal final-modal" id="finalModal" aria-hidden="true"><div class="modal-card final-card">
+  <div class="success-mark">✓</div><span class="eyebrow">ORDER DETAILS PREPARED</span><h2>One last <i>step.</i></h2>
+  <p id="telegramHandoffMessage">Your order details have been copied. Open our Telegram bot, tap <b>Start</b>, then paste and send the copied summary for verification and Google Drive links.</p>
+  <textarea id="orderClipboardFallback" class="order-clipboard-fallback" readonly aria-label="Order summary to copy" hidden></textarea>
+  <button class="modal-primary" id="copyOrderSummary" type="button" hidden>COPY ORDER SUMMARY <span>▣</span></button>
+  <a class="modal-primary final-link" id="openTelegramBot" href="https://t.me/lustylailabot?start=vip_order" target="_blank" rel="noopener noreferrer">OPEN TELEGRAM BOT <span>↗</span></a>
+  <small>Tap Start, paste your copied order details, and send them in the chat.</small>
+</div></div>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+  <button class="lightbox-arrow prev" id="lightboxPrev" aria-label="Previous image">‹</button>
+  <img id="lightboxImage" src="" alt="Expanded preview">
+  <video id="lightboxVideo" controls playsinline preload="metadata" hidden></video>
+  <button class="lightbox-arrow next" id="lightboxNext" aria-label="Next image">›</button>
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+<script src="script.js?v=omen-vip-1"></script>
+</body></html>
