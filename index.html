@@ -6,7 +6,7 @@
 <title>Study Material | Exclusive Folder Checkout</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=omen-excl-2">
+<link rel="stylesheet" href="style.css?v=omen-excl-3">
 </head>
 <body>
 <!-- Mandatory age gate: visitors must confirm before viewing the collection -->
@@ -171,23 +171,21 @@
     </div>
   </div>
   <div class="payment-delivery-note">
-    <span class="delivery-note-kicker">✦ DIRECT FOLDER DELIVERY</span>
-    <h3>Complete payment, then send your order</h3>
-    <p>After paying, click below to copy your order summary and send it through our bot so it reaches us directly for verification and Google Drive links.</p>
-    <div class="payment-fallback-copy"><b>Need to submit manually?</b><span>Use the button below to copy your order summary and open the bot.</span></div>
+    <span class="delivery-note-kicker">✦ AUTOMATIC FOLDER DELIVERY</span>
+    <h3>You'll be redirected automatically</h3>
+    <p>Once your payment is complete, you will automatically be redirected to your links page with direct Google Drive access.</p>
+    <div class="payment-fallback-copy"><b>Not redirected after waiting 30 seconds?</b><span>Click the button below to copy your Order ID &amp; details and continue to Telegram.</span></div>
   </div>
-  <button class="modal-primary" id="sendOrderToTelegram" type="button">COPY ORDER &amp; CONTINUE <span>→</span></button>
-  <p class="modal-muted tiny payment-note-foot">Copies your selected folder IDs and total automatically.</p>
+  <button class="modal-primary" id="sendOrderToTelegram" type="button">COPY ORDER ID &amp; CONTINUE <span>→</span></button>
+  <p class="modal-muted tiny payment-note-foot">Use this only if you are not redirected automatically within 30 seconds.</p>
 </div></div>
 
 <!-- Handoff popup -->
 <div class="modal final-modal" id="finalModal" aria-hidden="true"><div class="modal-card final-card">
-  <div class="success-mark">✓</div><span class="eyebrow">ORDER DETAILS PREPARED</span><h2>One last <i>step.</i></h2>
-  <p id="telegramHandoffMessage">Your order details have been copied. Open the bot, tap <b>Start</b>, and paste the summary so it routes directly to us for verification and Google Drive links.</p>
-  <textarea id="orderClipboardFallback" class="order-clipboard-fallback" readonly aria-label="Order summary to copy" hidden></textarea>
-  <button class="modal-primary" id="copyOrderSummary" type="button" hidden>COPY ORDER SUMMARY <span>▣</span></button>
-  <a class="modal-primary final-link" id="openTelegramBot" href="https://t.me/lustylailabot?start=website_order" target="_blank" rel="noopener noreferrer">CONTINUE TO CHAT <span>↗</span></a>
-  <small>Tap Start, paste your copied order details, and send them in the chat.</small>
+  <div class="success-mark">✓</div><span class="eyebrow">ORDER DETAILS COPIED</span><h2>One last <i>step.</i></h2>
+  <p id="telegramHandoffMessage">Your order details are already copied to your clipboard. Open Telegram, tap <b>Start</b>, and paste them directly into the chatbox to get your Google Drive links.</p>
+  <a class="modal-primary final-link" id="openTelegramBot" href="https://t.me/lustylailabot?start=website_order" target="_blank" rel="noopener noreferrer">OPEN TELEGRAM CHAT <span>↗</span></a>
+  <small>Simply paste your copied order details into the Telegram chatbox and send.</small>
 </div></div>
 
 <div class="lightbox" id="lightbox" aria-hidden="true">
@@ -217,5 +215,5 @@
   });
 })();
 </script>
-<script src="script.js?v=omen-excl-2"></script>
+<script src="script.js?v=omen-excl-3"></script>
 </body></html>

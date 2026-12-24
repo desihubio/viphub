@@ -228,33 +228,23 @@ $('sendOrderToTelegram').addEventListener('click', async () => {
     return;
   }
   const summary = makeOrderSummary();
-  $('orderClipboardFallback').value = summary;
   try {
     await navigator.clipboard.writeText(summary);
-    $('telegramHandoffMessage').innerHTML =
-      'Your order details have been copied. Open the bot, tap <b>Start</b>, and paste the summary so it reaches us directly for verification and Google Drive links.';
-    $('orderClipboardFallback').hidden = true;
-    $('copyOrderSummary').hidden = true;
   } catch (error) {
-    $('orderClipboardFallback').hidden = false;
-    $('copyOrderSummary').hidden = false;
-    $('telegramHandoffMessage').innerHTML =
-      'Automatic copy was blocked. Copy the summary below, open the bot, tap <b>Start</b>, and paste it so it reaches us directly.';
+    const temp = document.createElement('textarea');
+    temp.value = summary;
+    temp.style.position = 'fixed';
+    temp.style.opacity = '0';
+    document.body.appendChild(temp);
+    temp.focus();
+    temp.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(temp);
   }
+  $('telegramHandoffMessage').innerHTML =
+    'Your order details are already copied to your clipboard. Open Telegram, tap <b>Start</b>, and paste them directly into the chatbox to get your Google Drive links.';
   closeModal('paymentModal');
   openModal('finalModal');
-});
-
-$('copyOrderSummary').addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText($('orderClipboardFallback').value);
-    $('copyOrderSummary').textContent = 'COPIED ✓';
-  } catch (error) {
-    $('orderClipboardFallback').focus();
-    $('orderClipboardFallback').select();
-    document.execCommand('copy');
-    $('copyOrderSummary').textContent = 'COPIED ✓';
-  }
 });
 
 document.querySelectorAll('[data-close]').forEach(b =>
