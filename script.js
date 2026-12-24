@@ -368,7 +368,7 @@ lightbox.addEventListener('click', e => {
 document.addEventListener('keydown', e => {
   if (!lightbox.classList.contains('open')) return;
   if (e.key === 'Escape') closeGallery();
-  if (e.key === 'ArrowLeft') moveGallery(-1));
+  if (e.key === 'ArrowLeft') moveGallery(-1);
   if (e.key === 'ArrowRight') moveGallery(1);
 });
 lightbox.addEventListener('touchstart', e => {
