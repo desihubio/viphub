@@ -6,7 +6,7 @@
 <title>Study Material | Exclusive Folder Checkout</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=omen-excl-15">
+<link rel="stylesheet" href="style.css?v=omen-excl-16">
 </head>
 <body>
 <!-- Mandatory age gate: visitors must confirm before viewing the collection -->
@@ -210,6 +210,16 @@
 </div>
 <script>
 (function(){
+  try{if('scrollRestoration' in history)history.scrollRestoration='manual';}catch(e){}
+  function resetTop(){
+    if(!window.location.hash){
+      try{window.scrollTo(0,0);}catch(e){}
+      try{document.documentElement.scrollTop=0;document.body.scrollTop=0;}catch(e){}
+    }
+  }
+  resetTop();
+  window.addEventListener('pageshow',resetTop);
+  window.addEventListener('load',function(){resetTop();setTimeout(resetTop,60);});
   var gate=document.getElementById('ageGate');
   var btn=document.getElementById('confirmAdult');
   var leave=document.getElementById('leaveSite');
@@ -218,6 +228,7 @@
     if(gate){gate.hidden=true;gate.style.display='none';gate.setAttribute('aria-hidden','true');}
     document.body.classList.remove('age-locked');
     document.body.style.overflow='';
+    resetTop();
   }
   try{if(sessionStorage.getItem('studyMaterialAdultConfirmed')==='yes')hideGate();}catch(e){}
   if(btn)btn.addEventListener('click',function(e){e.preventDefault();hideGate();});
@@ -227,5 +238,5 @@
   });
 })();
 </script>
-<script src="script.js?v=omen-excl-15"></script>
+<script src="script.js?v=omen-excl-16"></script>
 </body></html>
