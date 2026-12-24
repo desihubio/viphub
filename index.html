@@ -198,5 +198,24 @@
   <button class="lightbox-arrow next" id="lightboxNext" aria-label="Next image">›</button>
   <div class="lightbox-caption" id="lightboxCaption"></div>
 </div>
-<script src="script.js?v=omen-vip-1"></script>
+<script>
+(function(){
+  var gate=document.getElementById('ageGate');
+  var btn=document.getElementById('confirmAdult');
+  var leave=document.getElementById('leaveSite');
+  function hideGate(){
+    try{sessionStorage.setItem('studyMaterialAdultConfirmed','yes');}catch(e){}
+    if(gate){gate.hidden=true;gate.style.display='none';gate.setAttribute('aria-hidden','true');}
+    document.body.classList.remove('age-locked');
+    document.body.style.overflow='';
+  }
+  try{if(sessionStorage.getItem('studyMaterialAdultConfirmed')==='yes')hideGate();}catch(e){}
+  if(btn)btn.addEventListener('click',function(e){e.preventDefault();hideGate();});
+  if(leave)leave.addEventListener('click',function(e){
+    e.preventDefault();
+    if(gate)gate.innerHTML='<div class="age-gate-card"><div class="age-gate-mark">18<span>+</span></div><h1>Access <i>restricted.</i></h1><p>This portal is strictly for adults aged 18 and above. You cannot continue.</p></div>';
+  });
+})();
+</script>
+<script src="script.js?v=omen-vip-3"></script>
 </body></html>
