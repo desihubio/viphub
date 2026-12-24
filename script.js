@@ -16,25 +16,43 @@ document.querySelectorAll('video').forEach(video =>
 
 // Require an explicit 18+ confirmation before exposing any page content.
 const ageGate = $('ageGate');
-function lockForAge() {
-  const accepted = sessionStorage.getItem('studyMaterialAdultConfirmed') === 'yes';
-  if (accepted) {
+function unlockAgeGate() {
+  try { sessionStorage.setItem('studyMaterialAdultConfirmed', 'yes'); } catch (e) {}
+  if (ageGate) {
     ageGate.hidden = true;
-    document.body.classList.remove('age-locked');
-  } else {
+    ageGate.style.display = 'none';
+    ageGate.setAttribute('aria-hidden', 'true');
+  }
+  document.body.classList.remove('age-locked');
+  document.body.style.overflow = '';
+}
+function lockForAge() {
+  let accepted = false;
+  try { accepted = sessionStorage.getItem('studyMaterialAdultConfirmed') === 'yes'; } catch (e) {}
+  if (accepted) {
+    unlockAgeGate();
+  } else if (ageGate) {
     ageGate.hidden = false;
+    ageGate.style.display = '';
     document.body.classList.add('age-locked');
   }
 }
-$('confirmAdult').addEventListener('click', () => {
-  sessionStorage.setItem('studyMaterialAdultConfirmed', 'yes');
-  ageGate.hidden = true;
-  document.body.classList.remove('age-locked');
-});
-$('leaveSite').addEventListener('click', () => {
-  ageGate.innerHTML =
-    '<div class="age-gate-card"><div class="age-gate-mark">18<span>+</span></div><h1>Access <i>restricted.</i></h1><p>This portal is strictly for adults aged 18 and above. You cannot continue.</p></div>';
-  document.body.classList.add('age-locked');
+document.addEventListener('click', event => {
+  const confirmBtn = event.target.closest('#confirmAdult');
+  if (confirmBtn) {
+    event.preventDefault();
+    unlockAgeGate();
+    return;
+  }
+  const leaveBtn = event.target.closest('#leaveSite');
+  if (leaveBtn) {
+    event.preventDefault();
+    if (ageGate) {
+      ageGate.innerHTML =
+        '<div class="age-gate-card"><div class="age-gate-mark">18<span>+</span></div><h1>Access <i>restricted.</i></h1><p>This portal is strictly for adults aged 18 and above. You cannot continue.</p></div>';
+    }
+    document.body.classList.add('age-locked');
+  }
 });
 lockForAge();
 
