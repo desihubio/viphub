@@ -346,3 +346,48 @@ body{padding-top:0!important}
 @media(min-width:1280px){.folder-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
 @media(max-width:960px){.catalog-layout{grid-template-columns:1fr!important}.folder-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;max-height:460px!important}}
 @media(max-width:580px){.catalog-main{padding:14px!important}.folder-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;max-height:440px!important}.folder-grid .folder{min-height:62px!important;padding:12px 11px 12px 35px!important;font-size:12px!important}.bulk-actions{width:100%}.bulk-actions button{flex:1!important;text-align:center!important}}
+
+
+/* Clear selected folder highlight (v9) */
+.folder-grid .folder{opacity:.82}
+.folder-grid .folder:hover{opacity:1;border-color:#ff5276!important}
+.folder-grid .folder.selected{
+  opacity:1!important;
+  border:2px solid #ff2e5c!important;
+  background:linear-gradient(145deg,#660d2c,#2e0818 65%,#1c0610)!important;
+  box-shadow:0 0 0 1px #ff7b9666,0 0 22px #ff174488,inset 0 0 22px #ff174444!important;
+  transform:translateY(-2px)!important;
+  color:#ffffff!important;
+}
+.folder-grid .folder.selected span{
+  color:#ffffff!important;
+  font-weight:800!important;
+  text-shadow:0 0 10px #ff4d73aa;
+}
+.folder-grid .folder.selected small{
+  color:#ffd4de!important;
+  opacity:1!important;
+  font-weight:600!important;
+}
+.folder-grid .folder.selected:before{
+  content:"✓"!important;
+  background:linear-gradient(135deg,#ff1748,#ff6282)!important;
+  border-color:#ffd0da!important;
+  color:#ffffff!important;
+  font-weight:900!important;
+  box-shadow:0 0 12px #ff1744cc!important;
+}
+.folder-grid .folder.selected:after{
+  content:"SELECTED";
+  position:absolute;
+  top:8px;
+  right:9px;
+  padding:2px 6px;
+  border-radius:4px;
+  background:#ff1748;
+  color:#fff;
+  font-size:8px;
+  font-weight:900;
+  letter-spacing:.9px;
+  box-shadow:0 0 10px #ff174499;
+}
