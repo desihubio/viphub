@@ -171,7 +171,7 @@ function updateOrder() {
   $('payAmount').textContent = p;
   $('payUpi').textContent = UPI_ID;
   $('upiPayAmount').textContent = p;
-  $('upiPay').href = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent('Gyan Kumar Gupta')}&am=${p}&cu=INR&tn=${encodeURIComponent('VIP Folder Order')}`;
+  $('upiPay').href = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent('Gyan Kumar Gupta')}&am=${p}&cu=INR&tn=${encodeURIComponent('Study Material Order')}`;
 }
 
 $('search').addEventListener('input', render);
@@ -204,7 +204,7 @@ $('copyUpi').addEventListener('click', async () => {
 });
 
 function makeOrderSummary() {
-  const orderId = 'VIP-' + Date.now().toString(36).toUpperCase();
+  const orderId = 'SM-' + Date.now().toString(36).toUpperCase();
   const n = selected.size;
   const p = amount(n);
   return [
