@@ -392,173 +392,58 @@ body{padding-top:0!important}
   box-shadow:0 0 10px #ff174499;
 }
 
+/* Lightweight, lag-free animations for both Mobile & PC (v11) */
+@keyframes heroRise{
+  from{opacity:0;transform:translateY(16px)}
+  to{opacity:1;transform:translateY(0)}
+}
+body:not(.age-locked) .hero-copy > *{
+  animation:heroRise .55s ease-out both;
+}
+body:not(.age-locked) .hero-copy > *:nth-child(2){animation-delay:.08s}
+body:not(.age-locked) .hero-copy > *:nth-child(3){animation-delay:.16s}
+body:not(.age-locked) .hero-copy > *:nth-child(4){animation-delay:.22s}
+body:not(.age-locked) .hero-copy > *:nth-child(5){animation-delay:.28s}
 
-/* =========================================================
-   LIGHTWEIGHT PREMIUM ANIMATIONS & INTERACTIVE UI (v10)
-   ========================================================= */
-
-/* Top reading progress bar */
-.scroll-progress{
-  position:fixed;
-  top:0;left:0;
-  height:3px;width:0%;
-  z-index:9998;
-  background:linear-gradient(90deg,#ff1748,#ff6b8b,#ff1748);
-  box-shadow:0 0 12px #ff1744aa;
-  transition:width .08s linear;
-  pointer-events:none;
+/* Clean scroll reveal (mobile & PC) */
+.reveal{
+  opacity:0;
+  transform:translateY(18px);
+  transition:opacity .45s ease-out,transform .45s ease-out;
 }
-
-/* Smooth ambient drift (GPU transform only) */
-@keyframes ambientDriftOne{
-  0%,100%{transform:translate3d(0,0,0) scale(1)}
-  50%{transform:translate3d(4vw,3vh,0) scale(1.12)}
-}
-@keyframes ambientDriftTwo{
-  0%,100%{transform:translate3d(0,0,0) scale(1)}
-  50%{transform:translate3d(-4vw,-3vh,0) scale(1.1)}
-}
-.ambient-one{animation:ambientDriftOne 18s ease-in-out infinite;opacity:.18!important}
-.ambient-two{animation:ambientDriftTwo 22s ease-in-out infinite;opacity:.16!important}
-
-/* Shimmer sweep on primary CTAs */
-.primary-link,.membership-join-button,.bot-cta-button,.checkout-btn:not(:disabled),.modal-primary{
-  position:relative;
-  overflow:hidden;
-  isolation:isolate;
-}
-.primary-link::after,.membership-join-button::after,.bot-cta-button::after,.checkout-btn:not(:disabled)::after,.modal-primary::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.26) 50%,transparent 75%);
-  transform:translateX(-120%);
-  transition:transform .65s cubic-bezier(.2,.8,.2,1);
-  pointer-events:none;
-}
-.primary-link:hover::after,.membership-join-button:hover::after,.bot-cta-button:hover::after,.checkout-btn:not(:disabled):hover::after,.modal-primary:hover::after{
-  transform:translateX(120%);
+.reveal.in-view{
+  opacity:1;
+  transform:translateY(0);
 }
 
-/* Soft press feedback */
+/* Tap / click feedback (works on both touch phones & PC) */
 .primary-link:active,.membership-join-button:active,.bot-cta-button:active,.checkout-btn:not(:disabled):active,.modal-primary:active,.bulk-actions button:active{
   transform:scale(.97)!important;
 }
 
-/* Hero stagger entrance */
-@keyframes heroRise{
-  from{opacity:0;transform:translate3d(0,22px,0)}
-  to{opacity:1;transform:translate3d(0,0,0)}
-}
-body:not(.age-locked) .hero-copy > *{
-  animation:heroRise .7s cubic-bezier(.16,1,.3,1) both;
-}
-body:not(.age-locked) .hero-copy > *:nth-child(1){animation-delay:.05s}
-body:not(.age-locked) .hero-copy > *:nth-child(2){animation-delay:.14s}
-body:not(.age-locked) .hero-copy > *:nth-child(3){animation-delay:.22s}
-body:not(.age-locked) .hero-copy > *:nth-child(4){animation-delay:.30s}
-body:not(.age-locked) .hero-copy > *:nth-child(5){animation-delay:.38s}
-
-/* Subtle metallic sheen on italic hero accent */
-.hero h1 i{
-  background:linear-gradient(90deg,#ff1748 0%,#ff8da5 45%,#ff1748 100%);
-  background-size:220% 100%;
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent!important;
-  animation:textShimmer 5s ease-in-out infinite;
-}
-@keyframes textShimmer{
-  0%,100%{background-position:0% 50%}
-  50%{background-position:100% 50%}
-}
-
-/* Scroll-reveal utility (lightweight IntersectionObserver) */
-.reveal{
-  opacity:0;
-  transform:translate3d(0,26px,0);
-  transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .65s cubic-bezier(.16,1,.3,1);
-  will-change:opacity,transform;
-}
-.reveal.in-view{
-  opacity:1;
-  transform:translate3d(0,0,0);
-}
-
-/* Interactive glow + lift on cards */
-.membership-feature,.bot-support-cta,.cart-panel{
-  transition:border-color .3s ease,box-shadow .3s ease,transform .3s ease;
-}
-.membership-feature:hover{
-  border-color:#ff6b8b!important;
-  box-shadow:0 12px 40px #ff174433,inset 0 0 28px #ff174418!important;
-}
-.bot-support-cta:hover{
-  border-color:#ff6b8b!important;
-  box-shadow:0 10px 34px #ff174433,inset 0 0 22px #ff174418!important;
-}
-
-/* Folder card tap/pop feedback */
 @keyframes folderPop{
   0%{transform:scale(1)}
-  45%{transform:scale(1.045)}
+  50%{transform:scale(1.03)}
   100%{transform:scale(1)}
 }
 .folder-grid .folder.pop-anim{
-  animation:folderPop .24s cubic-bezier(.2,.8,.2,1);
+  animation:folderPop .18s ease-out;
 }
 
-/* Price & cart count pulse when updated */
 @keyframes numBump{
   0%{transform:scale(1)}
-  40%{transform:scale(1.2);color:#ff6b8b}
+  45%{transform:scale(1.16);color:#ff6b8b}
   100%{transform:scale(1)}
 }
 .bump-anim{
   display:inline-block;
-  animation:numBump .28s cubic-bezier(.2,.8,.2,1);
+  animation:numBump .22s ease-out;
 }
 
-/* Subtle glow border pulse on checkout button when active */
-@keyframes ctaGlowPulse{
-  0%,100%{box-shadow:0 0 18px #ff174455}
-  50%{box-shadow:0 0 30px #ff1744aa,0 0 48px #ff174433}
-}
-.checkout-btn:not(:disabled){
-  animation:ctaGlowPulse 2.6s ease-in-out infinite;
-}
+/* Stop heavy infinite background animations that cause lag on phones */
+.ambient-one,.ambient-two{animation:none!important}
 
-/* Preview & Sales card smooth zoom + sheen */
-.preview,.sales-grid a{
-  position:relative;
-  overflow:hidden;
-  transition:transform .3s cubic-bezier(.16,1,.3,1),border-color .3s ease,box-shadow .3s ease!important;
-}
-.preview img,.sales-grid img,.preview video,.sales-grid video{
-  transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .35s ease!important;
-}
-.preview:hover,.sales-grid a:hover{
-  transform:translateY(-6px)!important;
-  border-color:#ff5276!important;
-  box-shadow:0 12px 32px #ff174444!important;
-}
-.preview:hover img,.sales-grid a:hover img{
-  transform:scale(1.06)!important;
-  opacity:1!important;
-}
-
-/* Interactive cursor spotlight on membership banner & hero */
-.hero-pills span{
-  transition:transform .22s ease,border-color .22s ease,background .22s ease;
-}
-.hero-pills span:hover{
-  transform:translateY(-2px);
-  border-color:#ff5276;
-  background:#2a0b19;
-}
-
-/* Respect reduced motion */
 @media(prefers-reduced-motion:reduce){
-  .ambient-one,.ambient-two,.hero h1 i,.checkout-btn:not(:disabled){animation:none!important}
   .reveal{opacity:1!important;transform:none!important}
+  .folder-grid .folder.pop-anim,.bump-anim{animation:none!important}
 }

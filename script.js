@@ -371,36 +371,12 @@ lightbox.addEventListener('touchend', e => {
   if (Math.abs(dx) > 45) moveGallery(dx < 0 ? 1 : -1);
 }, { passive: true });
 
-
-// Lightweight premium interactions (v10)
+// Lightweight mobile + PC interactions (v11)
 (() => {
-  // 1. Top scroll progress bar
-  const bar = document.createElement('div');
-  bar.className = 'scroll-progress';
-  document.body.appendChild(bar);
-  let ticking = false;
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      window.requestAnimationFrame(() => {
-        const doc = document.documentElement;
-        const max = doc.scrollHeight - doc.clientHeight;
-        bar.style.width = max > 0 ? `${(window.scrollY / max) * 100}%` : '0%';
-        ticking = false;
-      });
-      ticking = true;
-    }
-  }, { passive: true });
-
-  // 2. Scroll-reveal sections & cards via IntersectionObserver
   const targets = document.querySelectorAll(
     '.membership-feature, .catalog-section .section-heading, .catalog-main, .cart-panel, .preview, .bot-support-cta, .sales-grid a'
   );
-  targets.forEach((el, i) => {
-    el.classList.add('reveal');
-    if (el.matches('.preview, .sales-grid a')) {
-      el.style.transitionDelay = `${(i % 5) * 65}ms`;
-    }
-  });
+  targets.forEach(el => el.classList.add('reveal'));
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries, obs) => {
       entries.forEach(entry => {
@@ -409,13 +385,12 @@ lightbox.addEventListener('touchend', e => {
           obs.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0.08 });
     targets.forEach(el => io.observe(el));
   } else {
     targets.forEach(el => el.classList.add('in-view'));
   }
 
-  // 3. Subtle bump animation on cart counters & total when folders change
   const bump = el => {
     if (!el) return;
     el.classList.remove('bump-anim');
