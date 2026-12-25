@@ -6,7 +6,7 @@
 <title>Study Material | Exclusive Folder Checkout</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=omen-excl-25">
+<link rel="stylesheet" href="style.css?v=omen-excl-26">
 </head>
 <body>
 <!-- Mandatory age gate: visitors must confirm before viewing the collection -->
@@ -210,6 +210,17 @@
   </div>
 </div></div>
 
+<!-- Handoff popup -->
+<div class="modal final-modal" id="finalModal" aria-hidden="true"><div class="modal-card final-card">
+  <button class="modal-close" data-close="finalModal" aria-label="Close popup">×</button>
+  <div class="success-mark">✓</div>
+  <span class="eyebrow">ORDER DETAILS COPIED</span>
+  <h2>One last <i>step.</i></h2>
+  <p id="telegramHandoffMessage">If you weren't redirected to the Google Drive page automatically, you can get your payment verified directly through our Telegram bot. Your order details are already copied to your clipboard — just paste them into the Telegram chat and send.</p>
+  <a class="modal-primary final-link" id="openTelegramBot" href="https://t.me/lustylailabot" target="_blank" rel="noopener noreferrer">OPEN TELEGRAM CHAT <span>↗</span></a>
+  <small>Just paste your copied order details into the Telegram chatbox and send — no need to tap Start again if already started.</small>
+</div></div>
+
 <div class="mobile-cart-bar" id="mobileCartBar" hidden aria-live="polite">
   <div class="mobile-cart-info">
     <strong id="mobileCartCount">0 folders</strong>
@@ -261,5 +272,5 @@
   });
 })();
 </script>
-<script src="script.js?v=omen-excl-25"></script>
+<script src="script.js?v=omen-excl-26"></script>
 </body></html>

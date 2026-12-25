@@ -462,8 +462,7 @@ $('sendOrderToTelegram').addEventListener('click', async () => {
   }
   stopQrTimer();
   closeModal('paymentModal');
-  const tgUrl = 'https://t.me/lustylailabot';
-  window.location.href = tgUrl;
+  openModal('finalModal');
 });
 
 document.querySelectorAll('[data-close]').forEach(b =>
