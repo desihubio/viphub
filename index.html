@@ -6,7 +6,7 @@
 <title>Study Material | Exclusive Folder Checkout</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=omen-excl-21">
+<link rel="stylesheet" href="style.css?v=omen-excl-22">
 </head>
 <body>
 <!-- Mandatory age gate: visitors must confirm before viewing the collection -->
@@ -194,6 +194,10 @@
     <b>You'll be redirected automatically</b>
     <span>Once payment is complete, you'll get direct Google Drive access.</span>
   </div>
+  <div class="qr-gw-status-box" id="qrStatusBox" role="status" aria-live="polite">
+    <strong id="qrStatusTitle">Waiting for payment verification…</strong>
+    <span id="qrStatusSub">If you have already paid and weren't redirected automatically, tap below to copy your Order ID &amp; send it manually so our bot can verify your payment.</span>
+  </div>
   <p class="qr-gw-warning">Do not hit back or close this screen until the transaction is complete</p>
   <a class="upi-pay-btn qr-gw-pay-app" id="upiPay" href="#" role="button">PAY ₹<span id="upiPayAmount">100</span> WITH UPI APP</a>
   <button class="modal-primary qr-gw-continue" id="sendOrderToTelegram" type="button">COPY ORDER ID &amp; CONTINUE <span>→</span></button>
@@ -259,5 +263,5 @@
   });
 })();
 </script>
-<script src="script.js?v=omen-excl-21"></script>
+<script src="script.js?v=omen-excl-22"></script>
 </body></html>

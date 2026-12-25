@@ -291,6 +291,14 @@ function startQrTimer() {
     if (timerEl) timerEl.textContent = `${m}:${s}`;
     if (barEl) barEl.style.width = `${Math.max(0, (left / QR_DURATION) * 100)}%`;
   };
+  const box = $('qrStatusBox');
+  const title = $('qrStatusTitle');
+  const sub = $('qrStatusSub');
+  const btn = $('sendOrderToTelegram');
+  if (box) box.classList.remove('expired');
+  if (title) title.textContent = 'Waiting for payment verification…';
+  if (sub) sub.textContent = "If you have already paid and weren't redirected automatically, tap below to copy your Order ID & send it manually so our bot can verify your payment.";
+  if (btn) btn.classList.remove('attention');
   renderTimer();
   qrTimerInterval = setInterval(() => {
     left--;
@@ -299,6 +307,14 @@ function startQrTimer() {
       renderTimer();
       stopQrTimer();
       if (timerEl) timerEl.textContent = '00:00';
+      const box = $('qrStatusBox');
+      const title = $('qrStatusTitle');
+      const sub = $('qrStatusSub');
+      const btn = $('sendOrderToTelegram');
+      if (box) box.classList.add('expired');
+      if (title) title.textContent = 'Payment not verified yet.';
+      if (sub) sub.textContent = 'If you have already paid and were not redirected automatically, click the button below to manually send your Order ID — our bot will verify your payment.';
+      if (btn) btn.classList.add('attention');
       return;
     }
     renderTimer();

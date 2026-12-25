@@ -952,3 +952,41 @@ img, video {
 @media(max-height:660px){
   .qr-gw-auto-note{padding:5px 8px}
 }
+
+
+/* Payment timer status & manual fallback notice (v22) */
+.qr-gw-status-box{
+  margin:0 0 clamp(6px,1vh,9px);
+  padding:8px 10px;
+  border-radius:10px;
+  background:#eff6ff;
+  border:1px solid #bfdbfe;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  text-align:left;
+}
+.qr-gw-status-box strong{
+  font-size:11.5px;
+  font-weight:800;
+  color:#1e3a8a;
+}
+.qr-gw-status-box span{
+  font-size:10px;
+  line-height:1.35;
+  color:#334155;
+}
+.qr-gw-status-box.expired{
+  background:#fef2f2;
+  border-color:#fca5a5;
+}
+.qr-gw-status-box.expired strong{
+  color:#b91c1c;
+}
+.qr-gw-continue.attention{
+  box-shadow:0 0 0 3px rgba(37,99,235,.28),0 10px 24px rgba(37,99,235,.45)!important;
+}
+@media(max-height:660px){
+  .qr-gw-status-box{padding:6px 8px}
+  .qr-gw-status-box span{font-size:9.5px}
+}
