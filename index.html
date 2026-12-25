@@ -6,7 +6,7 @@
 <title>Study Material | Exclusive Folder Checkout</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=omen-excl-17">
+<link rel="stylesheet" href="style.css?v=omen-excl-18">
 </head>
 <body>
 <!-- Mandatory age gate: visitors must confirm before viewing the collection -->
@@ -164,25 +164,36 @@
 </div></div>
 
 <!-- Step 2: payment popup -->
-<div class="modal" id="paymentModal" aria-hidden="true"><div class="modal-card payment-modal-card">
-  <button class="modal-close" data-close="paymentModal">×</button><span class="eyebrow">STEP 02 / SECURE YOUR ORDER</span><h2>Make it <i>official.</i></h2>
-  <div class="pay-layout">
-    <div class="qr-wrap"><span>SCAN &amp; PAY</span><img src="upi.png" alt="UPI QR code"><b>₹<span id="payAmount">100</span></b></div>
-    <div class="pay-info">
-      <small>PAY TO</small><h3>Gyan Kumar Gupta</h3><p id="payUpi">santoshkumarkgg321@okhdfcbank</p>
-      <button id="copyUpi" type="button">COPY UPI ID</button>
-      <a class="upi-pay-btn" id="upiPay" href="#" role="button">PAY ₹<span id="upiPayAmount">100</span> WITH UPI APP <b>↗</b></a>
-      <div class="pay-warning">Please don't share the folders with anyone. You have paid for them, so only you must enjoy your selection. ♥</div>
+<div class="modal" id="paymentModal" aria-hidden="true"><div class="modal-card qr-gateway-card">
+  <button class="modal-close" data-close="paymentModal" aria-label="Close payment popup">×</button>
+  <h2 class="qr-gw-title">Scan QR and Pay</h2>
+  <div class="qr-gw-box">
+    <span class="qr-gw-amount-label">AMOUNT</span>
+    <b class="qr-gw-amount">₹<span id="payAmount">100</span></b>
+    <div class="qr-gw-img-wrap">
+      <img src="upi.png" alt="UPI QR code">
+    </div>
+    <div class="qr-gw-order-id">Order ID: <b id="currentOrderId">SM-XXXXXX</b></div>
+    <div class="qr-gw-upi-apps" aria-label="Supported UPI apps">
+      <span class="upi-chip gpay">GPay</span>
+      <span class="upi-chip phonepe">PhonePe</span>
+      <span class="upi-chip paytm">Paytm</span>
+      <span class="upi-chip bhim">BHIM</span>
+    </div>
+    <p class="qr-gw-any-app">or any other UPI app</p>
+    <div class="qr-gw-upi-copy-row">
+      <span id="payUpi">santoshkumarkgg321@okhdfcbank</span>
+      <button id="copyUpi" type="button">COPY</button>
     </div>
   </div>
-  <div class="payment-delivery-note">
-    <span class="delivery-note-kicker">✦ AUTOMATIC FOLDER DELIVERY</span>
-    <h3>You'll be redirected automatically</h3>
-    <p>Once your payment is complete, you will automatically be redirected to your links page with direct Google Drive access.</p>
-    <div class="payment-fallback-copy"><b>Not redirected after waiting 30 seconds?</b><span>Click the button below to copy your Order ID &amp; details and continue to Telegram.</span></div>
+  <div class="qr-gw-timer-wrap">
+    <p class="qr-gw-timer-text">QR valid for <b id="qrTimer">05:00</b> minutes</p>
+    <div class="qr-gw-progress"><span id="qrProgressBar"></span></div>
   </div>
-  <button class="modal-primary" id="sendOrderToTelegram" type="button">COPY ORDER ID &amp; CONTINUE <span>→</span></button>
-  <p class="modal-muted tiny payment-note-foot">Use this only if you are not redirected automatically within 30 seconds.</p>
+  <p class="qr-gw-warning">Do not hit back or close this screen until the transaction is complete</p>
+  <a class="upi-pay-btn qr-gw-pay-app" id="upiPay" href="#" role="button">PAY ₹<span id="upiPayAmount">100</span> WITH UPI APP <b>↗</b></a>
+  <button class="modal-primary qr-gw-continue" id="sendOrderToTelegram" type="button">COPY ORDER ID &amp; CONTINUE <span>→</span></button>
+  <p class="qr-gw-foot">After payment, copy your Order ID &amp; continue to Telegram for direct Google Drive delivery.</p>
 </div></div>
 
 <!-- Handoff popup -->
@@ -244,5 +255,5 @@
   });
 })();
 </script>
-<script src="script.js?v=omen-excl-17"></script>
+<script src="script.js?v=omen-excl-18"></script>
 </body></html>
