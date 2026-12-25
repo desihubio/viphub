@@ -911,3 +911,17 @@ img, video {
     display:none!important;
   }
 }
+
+
+/* Green Pay with UPI App button (v20) */
+.qr-gw-pay-app{
+  background:linear-gradient(105deg,#16a34a,#15803d)!important;
+  color:#ffffff!important;
+  border:1px solid #16a34a!important;
+  box-shadow:0 6px 16px rgba(22,163,74,.28)!important;
+  justify-content:center!important;
+  gap:6px!important;
+}
+.qr-gw-pay-app:hover{
+  background:linear-gradient(105deg,#15803d,#166534)!important;
+}
