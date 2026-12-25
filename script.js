@@ -445,6 +445,7 @@ $('sendOrderToTelegram').addEventListener('click', async () => {
     alert('Please select at least one folder first.');
     return;
   }
+  const orderId = ensureOrderId();
   const summary = makeOrderSummary();
   try {
     await navigator.clipboard.writeText(summary);
@@ -459,10 +460,10 @@ $('sendOrderToTelegram').addEventListener('click', async () => {
     try { document.execCommand('copy'); } catch (e) {}
     document.body.removeChild(temp);
   }
-  $('telegramHandoffMessage').innerHTML =
-    'Your order details are already copied to your clipboard. Open Telegram, tap <b>Start</b>, and paste them directly into the chatbox to get your Google Drive links.';
+  stopQrTimer();
   closeModal('paymentModal');
-  openModal('finalModal');
+  const tgUrl = `https://t.me/lustylailabot?start=${encodeURIComponent(orderId)}&text=${encodeURIComponent(summary)}`;
+  window.location.href = tgUrl;
 });
 
 document.querySelectorAll('[data-close]').forEach(b =>
