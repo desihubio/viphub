@@ -811,3 +811,103 @@ img, video {
   line-height:1.45;
   color:#64748b;
 }
+
+
+/* Flexible, scrollbar-free Scan QR & Pay gateway (v19) */
+#paymentModal{
+  padding:12px!important;
+  overflow:hidden!important;
+}
+.qr-gateway-card{
+  width:min(100%,390px)!important;
+  max-height:none!important;
+  overflow:visible!important;
+  padding:clamp(14px,2.2vh,22px) clamp(14px,3vw,20px)!important;
+  border-radius:16px!important;
+}
+.qr-gw-title{
+  margin:0 0 clamp(8px,1.4vh,12px)!important;
+  font-size:clamp(18px,2.4vh,21px)!important;
+}
+.qr-gw-box{
+  padding:clamp(10px,1.6vh,16px) 12px!important;
+  border-radius:14px!important;
+}
+.qr-gw-amount-label{
+  font-size:10px!important;
+}
+.qr-gw-amount{
+  margin:2px 0 clamp(6px,1.2vh,10px)!important;
+  font-size:clamp(22px,3.2vh,26px)!important;
+}
+.qr-gw-img-wrap{
+  width:clamp(132px,24vh,190px)!important;
+  height:clamp(132px,24vh,190px)!important;
+  padding:7px!important;
+  border-radius:10px!important;
+}
+.qr-gw-order-id{
+  margin:clamp(8px,1.2vh,12px) auto clamp(6px,1vh,10px)!important;
+  padding:4px 10px!important;
+  font-size:11px!important;
+}
+.qr-gw-upi-apps{
+  gap:6px!important;
+  margin-top:2px!important;
+}
+.upi-chip{
+  padding:3px 7px!important;
+  font-size:9px!important;
+}
+.qr-gw-any-app{
+  margin:5px 0 8px!important;
+  font-size:11px!important;
+}
+.qr-gw-upi-copy-row{
+  padding:6px 8px!important;
+  font-size:10.5px!important;
+}
+.qr-gw-timer-wrap{
+  margin:clamp(10px,1.5vh,14px) 0 clamp(6px,1vh,10px)!important;
+}
+.qr-gw-timer-text{
+  margin:0 0 5px!important;
+  font-size:12px!important;
+}
+.qr-gw-warning{
+  margin:0 0 clamp(8px,1.2vh,12px)!important;
+  font-size:11px!important;
+  line-height:1.35!important;
+}
+.qr-gw-pay-app{
+  padding:10px 12px!important;
+  margin-bottom:7px!important;
+  font-size:11px!important;
+}
+.qr-gw-continue{
+  padding:11px 14px!important;
+  min-width:0!important;
+  font-size:11px!important;
+}
+.qr-gw-foot{
+  margin:7px 0 0!important;
+  font-size:10px!important;
+  line-height:1.35!important;
+}
+.qr-gateway-card .modal-close{
+  top:10px!important;
+  right:10px!important;
+  width:28px!important;
+  height:28px!important;
+  font-size:18px!important;
+}
+/* Extra tight screens (short laptops / small phones) */
+@media(max-height:660px){
+  .qr-gw-img-wrap{
+    width:clamp(112px,20vh,145px)!important;
+    height:clamp(112px,20vh,145px)!important;
+  }
+  .qr-gw-foot,.qr-gw-any-app{
+    display:none!important;
+  }
+}
